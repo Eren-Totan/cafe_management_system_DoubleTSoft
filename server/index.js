@@ -82,8 +82,30 @@ app.use('/api/loyalty', authMiddleware, checkLicense, loyaltyRoutes); // [NEW]
 app.use('/api/variations', authMiddleware, checkLicense, variationRoutes);
 app.use('/api/menu', menuRoutes); // Public route
 
-app.get('/', (req, res) => {
-    res.send('Cafe Management System API Çalışıyor Kral!');
+// [NEW] Serve Static Files (Frontend)
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const staticPath = path.join(__dirname, '../public_html');
+
+// Serve static files from the build directory
+app.use(express.static(staticPath));
+
+// [FIX] Server-side redirect for QR Codes to support HashRouter
+// This prevents "Asset 404" issues with base: './' on deep paths
+app.get('/menu/:tableId', (req, res) => {
+    const tableId = req.params.tableId;
+    res.redirect(`/#/menu/${tableId}`);
+});
+
+// Handle React routing, return all requests to React app
+app.get('*', (req, res) => {
+    // If request is for API, skip
+    if (req.url.startsWith('/api')) return res.status(404).json({ message: 'API route not found' });
+
+    // Otherwise serve index.html
+    res.sendFile(path.join(staticPath, 'index.html'));
 });
 
 httpServer.listen(PORT, () => {
