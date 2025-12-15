@@ -177,7 +177,7 @@ export default function Tables() {
                         <>
                             <div className="bg-white p-4 rounded-xl shadow-lg border border-slate-100" id="printable-qr">
                                 <QRCodeSVG
-                                    value={`${window.location.origin}/menu/${selectedTableForQr._id}`}
+                                    value={`https://cafe-management-system-doubletsoft.onrender.com/#/menu/${selectedTableForQr._id}`}
                                     size={200}
                                     level="H"
                                     includeMargin={true}

@@ -64,7 +64,7 @@ export default function QrGenerator({ tables }) {
                             {/* QR Code */}
                             <div className="my-4 p-2 border-2 border-dashed border-gray-300 rounded-xl">
                                 <QRCodeSVG
-                                    value={`${SITE_URL}/menu/${table._id}`}
+                                    value={`https://cafe-management-system-doubletsoft.onrender.com/#/menu/${table._id}`}
                                     size={200}
                                     level="H"
                                     includeMargin={true}
