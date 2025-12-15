@@ -20,7 +20,7 @@ const migrate = async () => {
                 await cafe.save();
                 console.log(`Cafe updated: ${cafe.name} - Key: ${cafe.licenseKey}`);
             } else {
-                console.log(`Cafe already has key: ${cafe.name}`);
+                console.log(`Cafe already has key: ${cafe.name} - Key: ${cafe.licenseKey}`);
             }
         }
 

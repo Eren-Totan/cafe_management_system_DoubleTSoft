@@ -82,11 +82,23 @@ export default function LicenseActivation() {
                             type="submit"
                             disabled={loading}
                             className={`w-full py-4 rounded-xl font-bold text-dark-900 transition-all ${loading
-                                    ? 'bg-slate-600 cursor-not-allowed'
-                                    : 'bg-primary hover:bg-primaryDark hover:shadow-lg hover:shadow-primary/20'
+                                ? 'bg-slate-600 cursor-not-allowed'
+                                : 'bg-primary hover:bg-primaryDark hover:shadow-lg hover:shadow-primary/20'
                                 }`}
                         >
                             {loading ? 'Doğrulanıyor...' : 'Lisansı Doğrula'}
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={() => {
+                                localStorage.removeItem('token');
+                                localStorage.removeItem('user');
+                                window.location.hash = '#/login'; // Force hash redirect
+                            }}
+                            className="w-full py-3 rounded-xl font-medium text-slate-400 hover:text-white hover:bg-dark-700 transition-colors text-sm"
+                        >
+                            Farklı Bir Hesapla Giriş Yap (Çıkış)
                         </button>
                     </form>
                 </div>

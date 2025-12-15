@@ -6,6 +6,19 @@
   <link rel="icon" type="image/svg+xml" href="/vite.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AUREX Pos</title>
+  <script>
+    // QR Menü Düzeltmesi: Eski linkleri (/menu/123) yeni formata (#/menu/123) çevir
+    (function () {
+      const path = window.location.pathname;
+      if (path.length > 1 && !path.includes('/src/')) {
+        // Eğer normal bir yol ile gelindiyse (örn: /menu/123), bunu hash'e çevir
+        const hash = window.location.hash;
+        if (!hash) {
+          window.location.replace('/#' + path);
+        }
+      }
+    })();
+  </script>
 </head>
 
 <body>
