@@ -4,6 +4,7 @@ import { Server } from 'socket.io';
 import mongoose from 'mongoose';
 import cors from 'cors';
 import dotenv from 'dotenv';
+import fs from 'fs';
 import authRoutes from './routes/authRoutes.js';
 import productRoutes from './routes/productRoutes.js';
 import orderRoutes from './routes/orderRoutes.js';
@@ -80,6 +81,14 @@ app.use('/api/pos', authMiddleware, checkLicense, posRoutes); // [NEW] POS Integ
 app.use('/api/categories', authMiddleware, checkLicense, categoryRoutes);
 app.use('/api/loyalty', authMiddleware, checkLicense, loyaltyRoutes); // [NEW]
 app.use('/api/variations', authMiddleware, checkLicense, variationRoutes);
+app.get('/debug-path', (req, res) => {
+    res.json({
+        staticPath,
+        files: fs.readdirSync(staticPath),
+        version: "v2-AUREX-REBRAND"
+    });
+});
+
 app.use('/api/menu', menuRoutes); // Public route
 
 // [NEW] Serve Static Files (Frontend)
