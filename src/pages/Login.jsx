@@ -34,7 +34,7 @@ export default function Login() {
         <div className="min-h-screen flex items-center justify-center bg-dark-900">
             <div className="bg-dark-800 p-8 rounded-2xl shadow-xl w-full max-w-md border border-dark-700">
                 <div className="text-center mb-8">
-                    <h1 className="text-3xl font-bold text-primary mb-2">CafePOS</h1>
+                    <h1 className="text-3xl font-bold text-primary mb-2">AUREX Pos</h1>
                     <p className="text-slate-400">Giriş Yap</p>
                 </div>
 

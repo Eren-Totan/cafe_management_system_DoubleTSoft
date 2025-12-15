@@ -18,9 +18,12 @@ api.interceptors.response.use(
     (response) => response,
     (error) => {
         if (error.response && error.response.status === 401) {
-            localStorage.removeItem('token');
-            localStorage.removeItem('user');
-            window.location.hash = '#/login';
+            // [FIX] Don't redirect to login if user is on public menu
+            if (!window.location.hash.includes('/menu/')) {
+                localStorage.removeItem('token');
+                localStorage.removeItem('user');
+                window.location.hash = '#/login';
+            }
         }
         if (error.response && error.response.status === 403 && error.response.data.code === 'LICENSE_REQUIRED') {
             window.location.hash = '#/activate-license';
