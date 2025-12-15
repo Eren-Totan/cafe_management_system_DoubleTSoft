@@ -4,7 +4,13 @@ import { socket } from '../services/socket';
 import { Wine, CheckCircle, Printer } from 'lucide-react';
 import { printKitchenTicket } from '../utils/printKitchenTicket';
 
-const BAR_CATEGORIES = ['hot-drinks', 'cold-drinks', 'coffee', 'cocktail', 'hookah'];
+const BAR_CATEGORIES = [
+    'hot-drinks', 'cold-drinks', 'coffee', 'cocktail', 'hookah',
+    'alcohol', 'beer', 'wine', 'vodka', 'gin', 'whiskey', 'raki',
+    'meşrubat', 'alkol', 'nargile', 'bira', 'şarap', 'rakı', 'viski',
+    'votka', 'cin', 'sıcak içecekler', 'soğuk içecekler', 'kahve', 'çay',
+    'milkshake', 'smoothie', 'water', 'su', 'ice-cream', 'dondurma'
+];
 
 export default function Bar() {
     const [tables, setTables] = useState([]);
