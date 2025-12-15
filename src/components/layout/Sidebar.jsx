@@ -69,7 +69,10 @@ export default function Sidebar() {
     return (
         <div className="h-screen w-64 bg-dark-800 text-white flex flex-col fixed left-0 top-0 border-r border-dark-700">
             <div className="p-6 border-b border-dark-700">
-                <h1 className="text-2xl font-bold text-primary">CafePOS</h1>
+                <div className="flex items-center gap-3 mb-2">
+                    <img src="/logo.jpg" alt="AUREX Logo" className="w-10 h-10 object-contain rounded-full" />
+                    <h1 className="text-2xl font-bold text-primary">AUREX Pos</h1>
+                </div>
                 <p className="text-xs text-slate-400 mt-1">
                     {user?.role === 'admin' ? 'Yönetim Paneli' : user?.role === 'founder' ? 'Kurucu Paneli' : 'Personel Paneli'}
                 </p>

@@ -12,9 +12,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'masked-icon.svg'],
       manifest: {
-        name: 'Cafe Management System',
-        short_name: 'CafePOS',
-        description: 'Offline-capable Cafe Management System',
+        name: 'AUREX Pos System',
+        short_name: 'AUREX Pos',
+        description: 'AUREX Cafe Management System',
         theme_color: '#1e293b',
         icons: [
           {
