@@ -171,6 +171,17 @@ export default function FounderDashboard() {
                                     </div>
                                 </div>
                                 <p className="text-sm text-slate-400">{cafe.address || 'Adres yok'}</p>
+                                <div className="mt-2 bg-black/30 p-2 rounded border border-dashed border-dark-600 flex justify-between items-center group/key">
+                                    <span className="text-xs text-slate-500 font-mono">Lisans: {cafe.licenseKey || 'Yok'}</span>
+                                    {cafe.licenseKey && (
+                                        <button
+                                            onClick={() => navigator.clipboard.writeText(cafe.licenseKey)}
+                                            className="text-xs text-primary hover:text-white transition-colors opacity-0 group-hover/key:opacity-100"
+                                        >
+                                            Kopyala
+                                        </button>
+                                    )}
+                                </div>
                                 <div className="mt-4 flex items-center justify-between text-xs text-slate-500">
                                     <span className="bg-dark-700 px-2 py-1 rounded">
                                         {cafe.serviceType === 'self_service' ? '🛒 Self Servis' : '🍽️ Masa Servisi'}
