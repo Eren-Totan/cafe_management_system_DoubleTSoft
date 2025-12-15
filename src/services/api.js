@@ -20,10 +20,10 @@ api.interceptors.response.use(
         if (error.response && error.response.status === 401) {
             localStorage.removeItem('token');
             localStorage.removeItem('user');
-            window.location.href = '/login';
+            window.location.hash = '#/login';
         }
         if (error.response && error.response.status === 403 && error.response.data.code === 'LICENSE_REQUIRED') {
-            window.location.href = '/activate-license';
+            window.location.hash = '#/activate-license';
         }
         return Promise.reject(error);
     }
