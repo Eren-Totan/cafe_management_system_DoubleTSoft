@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import Sidebar from './Sidebar';
 import Header from './Header';
@@ -11,6 +11,7 @@ export default function Layout() {
     const { user } = useAuth();
     const location = useLocation();
     const navigate = useNavigate();
+    const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
     useEffect(() => {
         if (user && user.cafeId) {
@@ -21,9 +22,9 @@ export default function Layout() {
 
     return (
         <div className="min-h-screen bg-dark-900">
-            <Sidebar />
-            <Header />
-            <main className="ml-64 pt-16 p-8">
+            <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
+            <Header onMenuClick={() => setIsSidebarOpen(true)} />
+            <main className="pt-20 p-4 md:ml-64 md:p-8 transition-all duration-300">
                 {location.pathname !== '/' && (
                     <div className="mb-6">
                         <Button
