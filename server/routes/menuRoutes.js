@@ -64,6 +64,7 @@ router.get('/:tableId', async (req, res) => {
 
         res.json({
             tableId,
+            tableName: table.name, // [NEW] Table name added
             cafeId: table.cafe,
             menu, // Mevcut yapıyı koru (gerekirse)
             products // [NEW] Frontend'de istediğimiz gibi filtrelemek için ham liste

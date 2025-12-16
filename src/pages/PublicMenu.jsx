@@ -6,9 +6,11 @@ import { ShoppingCart, Utensils, Plus, Minus, X, ChevronLeft, ChevronRight, Info
 
 export default function PublicMenu() {
     const { tableId } = useParams();
+
     const [menu, setMenu] = useState({});
     const [products, setProducts] = useState([]);
     const [categories, setCategories] = useState([]);
+    const [tableName, setTableName] = useState(''); // [NEW]
 
     // Navigation State
     // categoryHistory = array of category objects that represents the path
@@ -32,6 +34,7 @@ export default function PublicMenu() {
 
                 setMenu(menuRes.data.menu);
                 setProducts(menuRes.data.products || []);
+                setTableName(menuRes.data.tableName); // [NEW] Set table name
                 setCategories(catRes.data);
             } catch (error) {
                 console.error("Menü verileri yüklenemedi", error);
@@ -76,19 +79,16 @@ export default function PublicMenu() {
         // 2. Find products in this SPECIFIC category
         const categoryProducts = products.filter(p => p.categoryId === currentCategory._id);
 
-        // If there are subcategories, show them (mixed with products is rare but possible, usually strictly hierarchical)
-        // Design choice: If subcategories exist, show subcategories. If not, show products.
-        // Or show both? Let's check user intent. Usually "Drill down".
+        // MIXED VIEW: Show both subcategories and products
+        // Combine them into a single list. We might want to sort them?
+        // Let's put Categories first, then Products suitable for a "Folder" structure.
+        const mixedContent = [...childrenCategories, ...categoryProducts];
 
-        // If we have children categories, we perform a "Folder" view
-        if (childrenCategories.length > 0) {
-            return { itemsToShow: childrenCategories, viewType: 'category' };
-        }
+        // Type is 'mixed' but individual items will be identified by having 'finalPrice' (Product) or 'level' (Category)
+        // Or we can rely on `renderCard` to check.
+        // Let's return mixed content.
 
-        // Check for products in "sub-branches" for backward compatibility or complex cases? 
-        // For now, simple strict hierarchy:
-        // If no children categories, this is a leaf node -> Show products.
-        return { itemsToShow: categoryProducts, viewType: 'product' };
+        return { itemsToShow: mixedContent, viewType: 'mixed' };
 
     }, [categories, products, currentCategory]);
 
@@ -180,14 +180,17 @@ export default function PublicMenu() {
 
     // --- Render Helpers ---
 
-    const renderCard = (item, type) => {
-        // Common Card Design
-        // type: 'category' | 'product'
+    const renderCard = (item) => {
+        // Determine type dynamically
+        // Products have 'price', Categories don't (or have 'level')
+        // Safer check: if item has 'finalPrice' or 'price' it is likely a product.
+        // However, backend sends Mongoose objects.
+        // Let's use `categoryId` check. Products have `categoryId`, categories have `parent`.
+        // A simple way: check if it has `price` property.
 
-        const isCategory = type === 'category';
-        // Mock image if none (Use a specific placeholder logic or gradient)
-        // Note: In a real app, categories might need images. 
-        // For now, use a generic pattern or the item's image if available.
+        const isProduct = item.hasOwnProperty('price');
+        const isCategory = !isProduct;
+
         const imageUrl = item.image;
 
         return (
@@ -216,7 +219,7 @@ export default function PublicMenu() {
                         {item.name}
                     </h3>
                     {/* If product, show price */}
-                    {!isCategory && (
+                    {isProduct && (
                         <span className="text-primary font-bold mt-1 shadow-black drop-shadow-md">
                             {(item.price * (1 + (item.vatRate || 0) / 100)).toFixed(2)} ₺
                         </span>
@@ -268,7 +271,7 @@ export default function PublicMenu() {
                                     ))}
                                 </p>
                             )}
-                            {!currentCategory && <p className="text-xs text-slate-400 mt-1">Hoş Geldiniz, Masa {tableId}</p>}
+                            {!currentCategory && <p className="text-xs text-slate-400 mt-1">Hoş Geldiniz, {tableName || `Masa ${tableId}`}</p>}
                         </div>
                     </div>
 
@@ -297,7 +300,7 @@ export default function PublicMenu() {
                     </div>
                 ) : (
                     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                        {itemsToShow.map(item => renderCard(item, viewType))}
+                        {itemsToShow.map(item => renderCard(item))}
                     </div>
                 )}
             </div>
