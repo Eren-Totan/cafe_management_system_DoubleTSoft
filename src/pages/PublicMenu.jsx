@@ -293,11 +293,26 @@ export default function PublicMenu() {
             {/* Main Content Area */}
             <div className="p-4 animate-in fade-in slide-in-from-bottom-4 duration-500">
                 {itemsToShow.length === 0 ? (
-                    <div className="flex flex-col items-center justify-center py-20 text-slate-500">
-                        <Info size={48} className="mb-4 opacity-30" />
-                        <p>Burada henüz içerik yok.</p>
-                        {viewType === 'product' && <p className="text-sm mt-2 opacity-50">Kategori boş görünüyor.</p>}
-                    </div>
+                    // FALLBACK: If we are at root and have no categories but have products, show ALL products
+                    (!currentCategory && products.length > 0) ? (
+                        <div className="space-y-4">
+                            <div className="bg-amber-500/10 text-amber-500 p-3 rounded-xl border border-amber-500/20 text-sm font-medium flex items-center gap-2">
+                                <Info size={16} />
+                                <span>Kategoriler bulunamadı, tüm ürünler listeleniyor.</span>
+                            </div>
+                            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                                {products.map(item => renderCard(item))}
+                            </div>
+                        </div>
+                    ) : (
+                        <div className="flex flex-col items-center justify-center py-20 text-slate-500">
+                            <Info size={48} className="mb-4 opacity-30" />
+                            <p>Burada henüz içerik yok.</p>
+                            <p className="text-xs mt-2 opacity-50 font-mono">
+                                (Ürün: {products.length}, Kategori: {categories.length})
+                            </p>
+                        </div>
+                    )
                 ) : (
                     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                         {itemsToShow.map(item => renderCard(item))}
