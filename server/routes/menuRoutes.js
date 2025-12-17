@@ -1,6 +1,7 @@
 import express from 'express';
 import Product from '../models/Product.js';
 import Table from '../models/Table.js';
+import Category from '../models/Category.js';
 
 const router = express.Router();
 
@@ -62,12 +63,16 @@ router.get('/:tableId', async (req, res) => {
             return acc;
         }, {});
 
+        // [NEW] Fetch all categories for this cafe to send to frontend
+        const categories = await Category.find({ cafe: table.cafe }).sort({ level: 1, order: 1, name: 1 });
+
         res.json({
             tableId,
-            tableName: table.name, // [NEW] Table name added
+            tableName: table.name,
             cafeId: table.cafe,
             menu, // Mevcut yapıyı koru (gerekirse)
-            products // [NEW] Frontend'de istediğimiz gibi filtrelemek için ham liste
+            products, // Frontend'de istediğimiz gibi filtrelemek için ham liste
+            categories // [NEW] Send categories directly here
         });
     } catch (error) {
         res.status(500).json({ message: error.message });

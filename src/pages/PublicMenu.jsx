@@ -27,15 +27,13 @@ export default function PublicMenu() {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const [menuRes, catRes] = await Promise.all([
-                    api.get(`/menu/${tableId}`),
-                    api.get('/categories')
-                ]);
+                // [FIX] Single request to public endpoint getting both menu and categories
+                const response = await api.get(`/menu/${tableId}`);
 
-                setMenu(menuRes.data.menu);
-                setProducts(menuRes.data.products || []);
-                setTableName(menuRes.data.tableName); // [NEW] Set table name
-                setCategories(catRes.data);
+                setMenu(response.data.menu);
+                setProducts(response.data.products || []);
+                setTableName(response.data.tableName);
+                setCategories(response.data.categories || []); // [FIX] Get categories from here
             } catch (error) {
                 console.error("Menü verileri yüklenemedi", error);
             } finally {
